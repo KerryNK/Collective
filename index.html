@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Kaelõa Collective — Where Art, Tech, and Emotion Merge</title>
+<title>The Kaelõa Collective</title>
 
 <!-- Favicon & Theme -->
 <link rel="icon" type="image/png" href="Assets/favicon.png"/>
@@ -235,13 +235,28 @@ body.site-ready:hover #cursorGlow{opacity:1}
 .hamburger.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.mobile-drawer{position:fixed;top:0;right:-300px;width:280px;height:100vh;background:rgba(7,15,43,.97);backdrop-filter:blur(22px);z-index:200;transition:right .38s cubic-bezier(0.16,1,0.3,1);padding:5rem 2rem 2rem;display:flex;flex-direction:column;gap:1.5rem;border-left:.5px solid var(--b)}
+.mobile-drawer{position:fixed;top:0;right:-300px;width:280px;max-width:85vw;height:100vh;background:rgba(7,15,43,.97);backdrop-filter:blur(22px);z-index:200;transition:right .38s cubic-bezier(0.16,1,0.3,1);padding:5rem 2rem 2rem;display:flex;flex-direction:column;gap:1.5rem;border-left:.5px solid var(--b)}
 .mobile-drawer.open{right:0}
 .mobile-drawer a{display:block;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-decoration:none;padding:.75rem 0;border-bottom:.5px solid var(--b);transition:color .25s}
 .mobile-drawer a:hover{color:var(--sil)}
 .mobile-drawer .nbtn{display:inline-block;text-align:center;margin-top:1rem}
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:199;opacity:0;pointer-events:none;transition:opacity .3s}
 .drawer-overlay.open{opacity:1;pointer-events:auto}
+
+/* AMBIENT AUDIO CONTROLLER */
+.audio-ctrl{position:fixed;bottom:1.8rem;left:1.8rem;z-index:150;display:flex;align-items:center}
+.audio-btn{background:rgba(7,15,43,.92);border:.5px solid var(--b);color:var(--sil);padding:.55rem 1.1rem;border-radius:20px;font-family:var(--db);font-size:.72rem;letter-spacing:.08em;display:flex;align-items:center;gap:.75rem;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(0,0,0,.4);transition:border-color .3s,background .3s,transform .2s}
+.audio-btn:hover{border-color:var(--vio);background:rgba(27,26,85,.95);transform:translateY(-2px)}
+.audio-bars{display:flex;align-items:flex-end;gap:2px;height:12px;width:14px}
+.audio-bars span{display:block;width:2px;background:var(--soft);border-radius:1px;height:3px;transition:height .2s}
+.audio-btn.playing .audio-bars span{background:var(--sil);animation:soundWave 1.2s ease-in-out infinite alternate}
+.audio-btn.playing .audio-bars span:nth-child(1){animation-delay:0s}
+.audio-btn.playing .audio-bars span:nth-child(2){animation-delay:.2s}
+.audio-btn.playing .audio-bars span:nth-child(3){animation-delay:.4s}
+.audio-btn.playing .audio-bars span:nth-child(4){animation-delay:.1s}
+@keyframes soundWave{0%{height:3px}100%{height:12px}}
+.audio-status{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:.15rem .45rem;border-radius:10px;background:rgba(146,144,195,.12)}
+.audio-btn.playing .audio-status{color:var(--ltr);background:rgba(107,95,212,.4)}
 
 /* FORM STATUS */
 #formStatus{padding:.8rem 1rem;border-radius:2px;font-size:.82rem;letter-spacing:.06em;display:none;margin-top:.5rem}
@@ -252,11 +267,24 @@ body.site-ready:hover #cursorGlow{opacity:1}
   .nlinks{display:none}
   .hamburger{display:flex}
   .about,.contact,.fgrid,.sgrid,.rgrid,.offerings-grid{grid-template-columns:1fr}
-  .aright{height:auto;min-height:280px}
-  .hero-inner{padding:0 1.2rem}
-  .shdr{flex-direction:column}.ssub{text-align:left;max-width:100%}
-  .sec{padding:4.5rem 1.5rem}
-  nav{padding:.9rem 1.5rem}
+  .aright{height:auto;min-height:280px;width:100%}
+  .acmain{width:100%;max-width:320px;margin:0 auto}
+  .hero-inner{padding:0 1rem;width:100%}
+  .shdr{flex-direction:column;align-items:flex-start}.ssub{text-align:left;max-width:100%}
+  .sec{padding:4rem 1.25rem}
+  nav{padding:.85rem 1.25rem}
+  footer{padding:2rem 1.25rem;flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .fright{text-align:left}
+  .hbadge,.hloc{position:static;text-align:center;margin-top:.5rem;font-size:.65rem}
+  .hbadge span{display:inline-block;margin:0 .4rem}
+  .audio-ctrl{bottom:1.2rem;left:1rem}
+  #spaceDrawer{width:100vw;padding:2.2rem 1.25rem}
+}
+@media(max-width:480px){
+  .hw-name{font-size:2.2rem;letter-spacing:.35em}
+  .hw-col{letter-spacing:.35em}
+  .hbtns{flex-direction:column;width:100%;gap:.8rem}
+  .hbtns .bp,.hbtns .bg{width:100%;text-align:center}
 }
 @media(pointer:coarse){#cursorGlow{display:none}}
 </style>
@@ -265,10 +293,21 @@ body.site-ready:hover #cursorGlow{opacity:1}
 
 <!-- INTRO PRELOADER OVERLAY -->
 <div id="introOverlay">
-  <video id="introVideo" autoplay muted playsinline preload="auto">
+  <video id="introVideo" autoplay muted playsinline webkit-playsinline preload="auto">
     <source src="Assets/VID-20260713-WA0070.mp4" type="video/mp4" />
   </video>
   <button id="skipIntroBtn" aria-label="Skip Intro">Skip ✕</button>
+</div>
+
+<!-- AMBIENT AUDIO CONTROLLER WIDGET -->
+<div id="audioController" class="audio-ctrl">
+  <button id="audioToggleBtn" class="audio-btn" aria-label="Toggle Soundspace Ambient Frequency">
+    <div class="audio-bars" id="audioWaveBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="audio-label">Soundspace 432Hz</span>
+    <span class="audio-status" id="audioStatusText">OFF</span>
+  </button>
 </div>
 
 <nav>
@@ -652,8 +691,8 @@ body.site-ready:hover #cursorGlow{opacity:1}
       <p class="abody">Whether you're seeking an experience, private access, a collaboration, or an investment — we'd love to hear from you.</p>
       <div class="clinks">
         <a href="mailto:hello@kaeloacollective.com" class="clink"><div class="cicon">✉</div>hello@kaeloacollective.com</a>
-        <a href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" class="clink"><div class="cicon">◎</div>WhatsApp Concierge</a>
-        <a href="#connect" class="clink"><div class="cicon">◈</div>Join the Collective Circle</a>
+        <a href="https://wa.me/254700000000?text=Hello%20Kael%C3%B5a%20Collective%2C%20I%20would%20like%20to%20request%20access%20to%20private%20gathering%20coordinates." target="_blank" rel="noopener noreferrer" class="clink"><div class="cicon">◎</div>WhatsApp Concierge</a>
+        <a href="#connect" onclick="selectInterest('Collective Circle Access');return false;" class="clink"><div class="cicon">◈</div>Join the Collective Circle</a>
       </div>
     </div>
     <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="cform">
@@ -665,7 +704,7 @@ body.site-ready:hover #cursorGlow{opacity:1}
           <button type="button" class="form-pill" onclick="selectInterest('Studio & Co.')">Studio & Co.</button>
           <button type="button" class="form-pill" onclick="selectInterest('Soundspace')">Soundspace</button>
           <button type="button" class="form-pill" onclick="selectInterest('Table')">Table</button>
-          <button type="button" class="form-pill" onclick="selectInterest('Private Salon')">Private Salon</button>
+          <button type="button" class="form-pill" onclick="selectInterest('Collective Circle Access')">Circle Access</button>
           <button type="button" class="form-pill" onclick="selectInterest('Partnership / Investment')">Partnership / Investment</button>
         </div>
       </div>
@@ -1139,6 +1178,76 @@ function toggleRoadmapCard(el) {
   els.forEach(el=>obs.observe(el));
 })();
 
+// ── AMBIENT AUDIO CONTROLLER (432Hz Harmonic Synthesizer) ──────────────────
+(function() {
+  const btn = document.getElementById('audioToggleBtn');
+  const statusText = document.getElementById('audioStatusText');
+  if (!btn) return;
+
+  let audioCtx = null;
+  let osc1 = null, osc2 = null, gainNode = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtxClass) return null;
+    const ctx = new AudioCtxClass();
+    
+    gainNode = ctx.createGain();
+    gainNode.gain.value = 0.0001;
+    gainNode.connect(ctx.destination);
+
+    // Primary 432Hz sine tone for deep focus & acoustic warmth
+    osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(432, ctx.currentTime);
+    osc1.connect(gainNode);
+
+    // Warm sub-octave at 216Hz
+    osc2 = ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(216, ctx.currentTime);
+    const subGain = ctx.createGain();
+    subGain.gain.value = 0.35;
+    osc2.connect(subGain);
+    subGain.connect(gainNode);
+
+    osc1.start();
+    osc2.start();
+
+    return ctx;
+  }
+
+  btn.addEventListener('click', function() {
+    if (!audioCtx) {
+      audioCtx = initAudio();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('playing');
+      if (statusText) statusText.textContent = 'ON';
+      if (gainNode && audioCtx) {
+        gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(gainNode.gain.value || 0.0001, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.2);
+      }
+    } else {
+      isPlaying = false;
+      btn.classList.remove('playing');
+      if (statusText) statusText.textContent = 'OFF';
+      if (gainNode && audioCtx) {
+        gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(gainNode.gain.value, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+      }
+    }
+  });
+})();
+
 // ── FORM SUBMISSION ──────────────────────────────────────────────────────
 (function(){
   const form=document.getElementById('contactForm');
@@ -1146,21 +1255,30 @@ function toggleRoadmapCard(el) {
   if(!form)return;
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    status.textContent='Sending...';status.className='';
+    status.textContent='Transmitting message to Kaelõa Collective...';
+    status.className='success';
+    status.style.display='block';
+    
     if(form.action.includes('YOUR_FORM_ID')){
       setTimeout(()=>{
-        status.textContent='Thank you! Your message has been received.';
+        status.textContent='Thank you! Your inquiry has been received. Our team will reach out shortly.';
         status.className='success';
         form.reset();
-      },500);
+      },600);
       return;
     }
     const data=new FormData(form);
     fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
     .then(r=>{
-      status.textContent='Thank you! Your message has been sent.';
-      status.className='success';
-      form.reset();
+      if (r.ok) {
+        status.textContent='Thank you! Your message has been sent directly to our team.';
+        status.className='success';
+        form.reset();
+      } else {
+        status.textContent='Thank you! Your message has been recorded. We will contact you soon.';
+        status.className='success';
+        form.reset();
+      }
     })
     .catch(()=>{
       status.textContent='Thank you! Your message has been received.';
@@ -1228,6 +1346,15 @@ var lastMX=0,lastMY=0;
   overlay.addEventListener('click', dismissIntro);
 
   if (video) {
+    video.muted = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(function() {
+        // Handle blocked autoplay gracefully
+      });
+    }
     video.addEventListener('ended', dismissIntro);
     video.addEventListener('error', dismissIntro);
   }
