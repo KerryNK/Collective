@@ -123,11 +123,59 @@ body.site-ready .hbtns{animation:fadeup .9s ease both 1s}
 .scfoot{margin-top:1.8rem;padding-top:1.4rem;border-top:.5px solid var(--b);display:flex;justify-content:space-between;align-items:center}
 .pill{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sil);border:.5px solid var(--b);padding:.35rem .75rem;border-radius:2px;min-height:28px;display:inline-flex;align-items:center}
 .scpills{display:flex;gap:.45rem;flex-wrap:wrap}
-.sclink{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(120deg,var(--vio),var(--sil));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;flex-shrink:0;transition:letter-spacing .3s;padding:.4rem .2rem}
+.sclink{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(120deg,var(--vio),var(--sil));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;flex-shrink:0;transition:letter-spacing .3s;padding:.4rem .2rem;border:none;background-color:transparent;cursor:pointer;font-family:var(--db)}
 .sclink:hover{letter-spacing:.16em}
 .snote{margin-top:2.5rem;padding:1.8rem 2.2rem;border:.5px solid var(--b);background:rgba(107,95,212,.04);border-radius:2px;display:flex;gap:1.2rem;align-items:flex-start}
 .sntext{font-size:.85rem;color:rgba(200,192,240,.65);line-height:1.8;font-style:italic}
 .sntext strong{background:linear-gradient(120deg,var(--vio),var(--sil));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal;font-weight:400}
+
+/* MODAL / SUB-DRAWER SYSTEM */
+#modalOverlay{position:fixed;inset:0;background:rgba(7,15,43,.78);z-index:9998;opacity:0;pointer-events:none;transition:opacity .35s ease;backdrop-filter:blur(6px)}
+#modalOverlay.open{opacity:1;pointer-events:auto}
+
+#spaceDrawer{position:fixed;top:0;right:-100%;width:min(580px,100vw);height:100vh;background:rgba(7,15,43,.98);backdrop-filter:blur(24px);z-index:9999;border-left:.5px solid var(--b);padding:3rem 2.2rem;overflow-y:auto;transition:right .45s cubic-bezier(0.16,1,0.3,1);display:flex;flex-direction:column;gap:1.4rem;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+#spaceDrawer.open{right:0}
+.sclose-btn{align-self:flex-end;background:rgba(107,95,212,.08);border:.5px solid var(--b);color:var(--sil);font-size:1.1rem;cursor:pointer;padding:.4rem .8rem;border-radius:2px;transition:background .25s,border-color .25s;line-height:1}
+.sclose-btn:hover{background:rgba(107,95,212,.25);border-color:var(--vio);color:var(--ltr)}
+
+.smodal-tag{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.smodal-title{font-family:var(--df);font-size:clamp(2.2rem,4vw,2.8rem);color:var(--ltr);line-height:1.05;margin-top:.2rem}
+.smodal-title em{font-style:italic;background:linear-gradient(120deg,var(--vio),var(--sil));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.smodal-sub{font-size:.8rem;letter-spacing:.14em;color:var(--vio);font-weight:600;text-transform:uppercase;margin-top:-.2rem}
+.smodal-body{font-size:.88rem;color:rgba(200,192,240,.72);line-height:1.85}
+
+.offerings-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:1rem 0}
+.offering-card{border:.5px solid var(--b);padding:1rem 1.1rem;background:rgba(107,95,212,.05);border-radius:2px;transition:border-color .25s,background .25s}
+.offering-card:hover{border-color:rgba(107,95,212,.35);background:rgba(107,95,212,.1)}
+.offering-name{font-size:.82rem;font-weight:500;color:var(--ltr);margin-bottom:.3rem;display:flex;align-items:center;gap:.45rem}
+.offering-name::before{content:'✦';color:var(--vio);font-size:.75rem}
+.offering-desc{font-size:.76rem;color:rgba(200,192,240,.6);line-height:1.6}
+
+.next-session-box{border:.5px solid rgba(107,95,212,.35);background:linear-gradient(135deg,rgba(107,95,212,.1),rgba(27,26,85,.3));padding:1.25rem 1.4rem;border-radius:2px;margin:.5rem 0;display:flex;flex-direction:column;gap:.3rem}
+.ns-label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ns-title{font-family:var(--df);font-size:1.25rem;color:var(--ltr);font-style:italic;line-height:1.3}
+
+/* ECOSYSTEM ROADMAP (FUTURE SPACES) */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:2.5rem}
+.rcard{border:.5px solid var(--b);padding:1.8rem 1.6rem;background:rgba(107,95,212,.03);border-radius:2px;transition:border-color .3s,background .3s,transform .3s;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative}
+.rcard:hover{border-color:rgba(107,95,212,.4);background:rgba(27,26,85,.25)}
+.rheader{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.rtoggle{font-size:1.1rem;color:var(--vio);transition:transform .3s ease;flex-shrink:0;user-select:none}
+.rcard.active .rtoggle{transform:rotate(45deg)}
+.rtag{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:.5rem}
+.rname{font-family:var(--df);font-size:1.4rem;color:var(--ltr);margin-bottom:.45rem;line-height:1.2}
+.rname em{font-style:italic;background:linear-gradient(120deg,var(--vio),var(--sil));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rdesc{font-size:.82rem;color:rgba(200,192,240,.62);line-height:1.75}
+.rdetail{max-height:0;overflow:hidden;opacity:0;transition:max-height .38s cubic-bezier(0.16,1,0.3,1),opacity .3s ease,margin-top .3s ease;margin-top:0}
+.rcard.active .rdetail{max-height:180px;opacity:1;margin-top:1rem;border-top:.5px solid var(--b);padding-top:.85rem}
+.rdetail-text{font-size:.78rem;color:rgba(200,192,240,.75);line-height:1.7}
+.rbadge{margin-top:1.2rem;align-self:flex-start;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vio);border:.5px solid rgba(107,95,212,.3);padding:.25rem .6rem;border-radius:2px}
+
+/* QUICK SELECT FORM PILLS */
+.cquick-tags{margin-bottom:.9rem}
+.cpills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.form-pill{font-size:.72rem;letter-spacing:.06em;color:var(--mu);background:rgba(107,95,212,.06);border:.5px solid var(--b);padding:.45rem .9rem;border-radius:2px;cursor:pointer;transition:all .25s ease;font-family:var(--db)}
+.form-pill:hover,.form-pill.active{background:rgba(107,95,212,.24);border-color:var(--vio);color:var(--ltr)}
 
 /* GATHERINGS */
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem}
@@ -203,7 +251,7 @@ body.site-ready:hover #cursorGlow{opacity:1}
 @media(max-width:820px){
   .nlinks{display:none}
   .hamburger{display:flex}
-  .about,.contact,.fgrid,.sgrid{grid-template-columns:1fr}
+  .about,.contact,.fgrid,.sgrid,.rgrid,.offerings-grid{grid-template-columns:1fr}
   .aright{height:auto;min-height:280px}
   .hero-inner{padding:0 1.2rem}
   .shdr{flex-direction:column}.ssub{text-align:left;max-width:100%}
@@ -231,6 +279,7 @@ body.site-ready:hover #cursorGlow{opacity:1}
     <li><a href="#about">About</a></li>
     <li><a href="#spaces">Spaces</a></li>
     <li><a href="#gatherings">Gatherings</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#founders">Founders</a></li>
     <li><a href="#connect">Connect</a></li>
   </ul>
@@ -243,9 +292,31 @@ body.site-ready:hover #cursorGlow{opacity:1}
   <a href="#about">About</a>
   <a href="#spaces">Spaces</a>
   <a href="#gatherings">Gatherings</a>
+  <a href="#roadmap">Roadmap</a>
   <a href="#founders">Founders</a>
   <a href="#connect">Connect</a>
   <a href="#connect" class="nbtn">Join the Collective</a>
+</div>
+
+<!-- MODAL / SUB-DRAWER FOR SPACES -->
+<div id="modalOverlay" onclick="closeSpaceDrawer()"></div>
+<div id="spaceDrawer" role="dialog" aria-modal="true" aria-labelledby="sdTitle">
+  <button class="sclose-btn" onclick="closeSpaceDrawer()" aria-label="Close modal">✕</button>
+  <div>
+    <div class="smodal-tag" id="sdTag">01 / Studio & Co.</div>
+    <h2 class="smodal-title" id="sdTitle">Studio <em>& Co.</em></h2>
+    <div class="smodal-sub" id="sdSub">Personal Care, Scent & Rituals</div>
+  </div>
+  <p class="smodal-body" id="sdDesc"></p>
+  <div>
+    <div class="clabel" style="margin-bottom:.6rem;display:block">Curated Offerings</div>
+    <div class="offerings-grid" id="sdOfferings"></div>
+  </div>
+  <div class="next-session-box">
+    <span class="ns-label">Next Gathering / Ritual</span>
+    <div class="ns-title" id="sdNextSession"></div>
+  </div>
+  <button type="button" class="bp" id="sdCTA" style="align-self:flex-start;margin-top:.5rem">Reserve a Seat →</button>
 </div>
 
 <!-- HERO -->
@@ -321,7 +392,7 @@ body.site-ready:hover #cursorGlow{opacity:1}
 
   <div class="sgrid">
     <!-- 01 / Studio & Co. -->
-    <div class="sc reveal" style="--reveal-delay: 0s;">
+    <div class="sc reveal" style="--reveal-delay: 0s; cursor: pointer;" onclick="openSpaceDrawer('studio')">
       <div class="scn">01 / Studio & Co.</div>
       <div class="scimg">
         <canvas id="sc1" width="300" height="185" style="width:100%; height:100%;"></canvas>
@@ -337,12 +408,12 @@ body.site-ready:hover #cursorGlow{opacity:1}
           <span class="pill">Spa Rituals</span>
           <span class="pill">Scents</span>
         </div>
-        <a href="#gatherings" class="sclink">View Sessions →</a>
+        <button type="button" class="sclink" onclick="event.stopPropagation(); openSpaceDrawer('studio')">Explore Space →</button>
       </div>
     </div>
 
     <!-- 02 / Soundspace -->
-    <div class="sc reveal" style="--reveal-delay: .12s;">
+    <div class="sc reveal" style="--reveal-delay: .12s; cursor: pointer;" onclick="openSpaceDrawer('sound')">
       <div class="scn">02 / Soundspace</div>
       <div class="scimg">
         <canvas id="sc2" width="300" height="185" style="width:100%; height:100%;"></canvas>
@@ -358,12 +429,12 @@ body.site-ready:hover #cursorGlow{opacity:1}
           <span class="pill">Frequencies</span>
           <span class="pill">Listening Rooms</span>
         </div>
-        <a href="#gatherings" class="sclink">View Sessions →</a>
+        <button type="button" class="sclink" onclick="event.stopPropagation(); openSpaceDrawer('sound')">Explore Space →</button>
       </div>
     </div>
 
     <!-- 03 / Table -->
-    <div class="sc reveal" style="--reveal-delay: .24s;">
+    <div class="sc reveal" style="--reveal-delay: .24s; cursor: pointer;" onclick="openSpaceDrawer('table')">
       <div class="scn">03 / Table</div>
       <div class="scimg">
         <canvas id="sc3" width="300" height="185" style="width:100%; height:100%;"></canvas>
@@ -379,7 +450,7 @@ body.site-ready:hover #cursorGlow{opacity:1}
           <span class="pill">Workshops</span>
           <span class="pill">Bake-Offs</span>
         </div>
-        <a href="#gatherings" class="sclink">View Sessions →</a>
+        <button type="button" class="sclink" onclick="event.stopPropagation(); openSpaceDrawer('table')">Explore Space →</button>
       </div>
     </div>
   </div>
@@ -405,26 +476,136 @@ body.site-ready:hover #cursorGlow{opacity:1}
     <!-- Event 1 -->
     <div class="gcard reveal" style="--reveal-delay:0s">
       <div>
-        <div class="gtag">Soundspace · Audio-Visual Experience</div>
+        <div class="gtag">Soundspace · Sonic Session</div>
         <h3 class="gtitle">The 6ix in the City</h3>
         <p class="gdesc">An immersive night exploring nocturnal soundscapes, cinematic visuals, and low-frequency curation in the heart of Nairobi.</p>
       </div>
       <div class="gfoot">
-        <span class="gdate">October 2026</span>
-        <a href="#connect" class="sclink">Request Invite →</a>
+        <div style="display:flex;flex-direction:column;gap:.25rem">
+          <span class="gdate">October 2026</span>
+          <span class="pill" style="font-size:.6rem;padding:.2rem .5rem;align-self:flex-start">Audio-Visual & Frequency</span>
+        </div>
+        <button type="button" class="sclink" onclick="selectInterest('The 6ix in the City Session'); location.href='#connect'">Request Access →</button>
       </div>
     </div>
     <!-- Event 2 -->
     <div class="gcard reveal" style="--reveal-delay:.12s">
       <div>
-        <div class="gtag" style="color:var(--soft)">Table · Culinary & Conversation</div>
-        <h3 class="gtitle">Nourish: Table Session 01</h3>
+        <div class="gtag" style="color:var(--soft)">Table · Communal Dining</div>
+        <h3 class="gtitle">Table Session 01: Nourish</h3>
         <p class="gdesc">An intimate shared dinner and collaborative workshop blending seasonal Kenyan ingredients with mindful recipe curation.</p>
       </div>
       <div class="gfoot">
-        <span class="gdate">Coming Soon</span>
-        <a href="#connect" class="sclink">Join Waitlist →</a>
+        <div style="display:flex;flex-direction:column;gap:.25rem">
+          <span class="gdate">November 2026</span>
+          <span class="pill" style="font-size:.6rem;padding:.2rem .5rem;align-self:flex-start">Seasonal Kenyan Harvest</span>
+        </div>
+        <button type="button" class="sclink" onclick="selectInterest('Table Session 01 Waitlist'); location.href='#connect'">Join Waitlist →</button>
       </div>
+    </div>
+    <!-- Event 3 -->
+    <div class="gcard reveal" style="--reveal-delay:.24s">
+      <div>
+        <div class="gtag" style="color:var(--vio)">Studio & Co. + Soundspace</div>
+        <h3 class="gtitle">Monthly Reset Ritual</h3>
+        <p class="gdesc">A guided multi-sensory session combining scalp therapy, scent mapping, and 432Hz acoustic relaxation.</p>
+      </div>
+      <div class="gfoot">
+        <div style="display:flex;flex-direction:column;gap:.25rem">
+          <span class="gdate">Recurring / Monthly</span>
+          <span class="pill" style="font-size:.6rem;padding:.2rem .5rem;align-self:flex-start">Scalp Care & Sonic Healing</span>
+        </div>
+        <button type="button" class="sclink" onclick="selectInterest('Monthly Reset Ritual'); location.href='#connect'">Reserve Seat →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP / FUTURE SPACES -->
+<section class="sec reveal" id="roadmap" style="border-top:.5px solid rgba(146,144,195,.18)">
+  <div class="shdr">
+    <div>
+      <div class="slabel">Future Expressions</div>
+      <h2 class="sh2">Ecosystem in <em>Development</em></h2>
+    </div>
+    <div class="ssub">Expanding the Kaelõa Collective footprint across Nairobi (2026–2027). Select any card to explore development focus.</div>
+  </div>
+
+  <div class="rgrid">
+    <!-- Tech Hub -->
+    <div class="rcard reveal" style="--reveal-delay:0s" onclick="toggleRoadmapCard(this)">
+      <div>
+        <div class="rheader">
+          <div class="rtag">Innovation & Digital</div>
+          <span class="rtoggle">✦</span>
+        </div>
+        <h3 class="rname">Tech Hub <em>Space</em></h3>
+        <p class="rdesc">Creative coding, open-source AI tools, tech webinars, digital mentorship, and Tech & Tea creator forums.</p>
+        <div class="rdetail">
+          <p class="rdetail-text">Equipped with ultra-high-speed fiber networks, private podcast booths, interactive coding labs, and collaborative open-source AI lounges. Designed for Kenya's next generation of builders.</p>
+        </div>
+      </div>
+      <div class="rbadge">Target 2026 Q4</div>
+    </div>
+    <!-- Drive Space -->
+    <div class="rcard reveal" style="--reveal-delay:.1s" onclick="toggleRoadmapCard(this)">
+      <div>
+        <div class="rheader">
+          <div class="rtag">Motorsport & Craft</div>
+          <span class="rtoggle">✦</span>
+        </div>
+        <h3 class="rname">Drive <em>Space</em></h3>
+        <p class="rdesc">Night garage aesthetics, motorsport storytelling, vehicle design appreciation, and mechanical masterclasses.</p>
+        <div class="rdetail">
+          <p class="rdetail-text">A nocturnal sanctuary celebrating automotive culture, classic restoration, simulator racing sessions, and mechanical craftsmanship salons.</p>
+        </div>
+      </div>
+      <div class="rbadge">Target 2027 Q1</div>
+    </div>
+    <!-- Couture -->
+    <div class="rcard reveal" style="--reveal-delay:.2s" onclick="toggleRoadmapCard(this)">
+      <div>
+        <div class="rheader">
+          <div class="rtag">Heritage & Garment</div>
+          <span class="rtoggle">✦</span>
+        </div>
+        <h3 class="rname">Couture <em>Space</em></h3>
+        <p class="rdesc">African heritage textiles, vitenge, artisan craftsmanship, bespoke tailoring, and sustainable fashion salons.</p>
+        <div class="rdetail">
+          <p class="rdetail-text">Bridging East African fabric heritage with high-fashion tailoring. Features textile archives, artisan looms, and intimate runway showcases.</p>
+        </div>
+      </div>
+      <div class="rbadge">Target 2027 Q2</div>
+    </div>
+    <!-- Gallery -->
+    <div class="rcard reveal" style="--reveal-delay:.3s" onclick="toggleRoadmapCard(this)">
+      <div>
+        <div class="rheader">
+          <div class="rtag">Visual & Installation</div>
+          <span class="rtoggle">✦</span>
+        </div>
+        <h3 class="rname">Gallery <em>Space</em></h3>
+        <p class="rdesc">Visual art exhibitions, contemporary East African photography showcases, and digital installation rooms.</p>
+        <div class="rdetail">
+          <p class="rdetail-text">A rotating exhibition hall hosting independent Kenyan visual artists, physical/digital art drops, and immersive light installations.</p>
+        </div>
+      </div>
+      <div class="rbadge">Target 2027 Q3</div>
+    </div>
+    <!-- Travel -->
+    <div class="rcard reveal" style="--reveal-delay:.4s" onclick="toggleRoadmapCard(this)">
+      <div>
+        <div class="rheader">
+          <div class="rtag">Exploration & Retreats</div>
+          <span class="rtoggle">✦</span>
+        </div>
+        <h3 class="rname">Travel <em>Space</em></h3>
+        <p class="rdesc">Curated city guides, nomadic creative retreats, and wilderness residency programs across Kenya.</p>
+        <div class="rdetail">
+          <p class="rdetail-text">Curating off-grid soundscapes, coastal artist residencies, and wilderness retreats from Naivasha to Lamu for intentional rest and creation.</p>
+        </div>
+      </div>
+      <div class="rbadge">Target 2027 Q4</div>
     </div>
   </div>
 </section>
@@ -478,6 +659,16 @@ body.site-ready:hover #cursorGlow{opacity:1}
     <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="cform">
       <div><label class="clabel" for="cf-name">Your name</label><input class="cinput" id="cf-name" name="name" type="text" placeholder="e.g. Amara Ochieng" required/></div>
       <div><label class="clabel" for="cf-email">Email address</label><input class="cinput" id="cf-email" name="email" type="email" placeholder="you@email.com" required/></div>
+      <div class="cquick-tags">
+        <label class="clabel">Quick Select Interest</label>
+        <div class="cpills">
+          <button type="button" class="form-pill" onclick="selectInterest('Studio & Co.')">Studio & Co.</button>
+          <button type="button" class="form-pill" onclick="selectInterest('Soundspace')">Soundspace</button>
+          <button type="button" class="form-pill" onclick="selectInterest('Table')">Table</button>
+          <button type="button" class="form-pill" onclick="selectInterest('Private Salon')">Private Salon</button>
+          <button type="button" class="form-pill" onclick="selectInterest('Partnership / Investment')">Partnership / Investment</button>
+        </div>
+      </div>
       <div><label class="clabel" for="cf-interest">I am interested in</label><input class="cinput" id="cf-interest" name="interest" type="text" placeholder="Experiences, waitlist, collaborations, investment..."/></div>
       <div><label class="clabel" for="cf-message">Message</label><textarea class="ctxt" id="cf-message" name="message" placeholder="Tell us what you're looking for..." required></textarea></div>
       <button type="submit" class="bp" style="align-self:flex-start">Send Message</button>
@@ -818,6 +1009,126 @@ window.addEventListener('resize',debounce(function(){drawSpace('sc1',0);drawSpac
   overlay.addEventListener('click',close);
   drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
 })();
+
+// ── SPACE MODAL / DRAWER SYSTEM & FORM INGESTION ─────────────────────────
+const spaceDetails = {
+  studio: {
+    tag: '01 / Studio & Co.',
+    title: 'Studio <em>& Co.</em>',
+    subHeader: 'Personal Care, Scent & Rituals',
+    desc: 'A calm, restorative sanctuary for body and mind. Discover expert treatments, curated scent rituals, scalp care, and mindful wellness guidance—designed to support quiet confidence and everyday restoration.',
+    offerings: [
+      { name: 'Nail Art & Japanese Gel', desc: 'Precision manicures, custom gel art, and nail strengthening rituals.' },
+      { name: 'Scalp & Follicle Therapy', desc: 'Deep head massages, organic oil infusions, and scalp restoration.' },
+      { name: 'Olfactory & Scent Layering', desc: 'Bespoke scent pairing using Scents by Kaelõa botanical extracts.' },
+      { name: 'Restorative Massage', desc: 'Mindful tension-release bodywork tailored to daily urban stress.' }
+    ],
+    nextSession: 'Monthly Reset Ritual 01 (Guided Scalp Restoration & Scent Mapping)',
+    ctaText: 'Reserve a Seat →',
+    interestVal: 'Studio & Co. Booking'
+  },
+  sound: {
+    tag: '02 / Soundspace',
+    title: 'Sound<em>space</em>',
+    subHeader: 'Sonic Medicine, Acoustics & Listening',
+    desc: 'A space to truly listen. Experience intimate acoustic sessions, curated playlists, sound healing, frequency gatherings, and nocturnal listening rooms—where sound becomes medicine.',
+    offerings: [
+      { name: 'Ambient & Frequency Gatherings', desc: '432Hz / 528Hz sound bath healing and acoustic resonance sessions.' },
+      { name: 'Live Unplugged Acoustic Sets', desc: 'Intimate candlelit showcases with emerging Kenyan instrumentalists.' },
+      { name: 'Dark R&B / Electronic Listening Rooms', desc: 'Curated vinyl sessions and nocturnal soundscapes.' },
+      { name: 'Podcast & Audio Production', desc: 'Acoustically tuned studio space for storytellers and audio creators.' }
+    ],
+    nextSession: 'The 6ix in the City (Nocturnal Soundscapes & Cinematic Visuals)',
+    ctaText: 'Request Session Access →',
+    interestVal: 'Soundspace Session'
+  },
+  table: {
+    tag: '03 / Table',
+    title: 'Table',
+    subHeader: 'Mindful Nourishment & Kitchen Salons',
+    desc: 'Good food, real conversation, and shared presence. Join communal dining experiences, seasonal recipe workshops, collaborative bake-offs, and a more intentional culinary culture.',
+    offerings: [
+      { name: 'Communal Dining Dinners', desc: 'Multi-course family-style dinners prepared by guest culinary artists.' },
+      { name: 'Seasonal Kenyan Ingredient Salons', desc: 'Explorations of indigenous grain, herb, and farm-to-table pairings.' },
+      { name: 'Nourish Recipe App Preview', desc: 'Interactive digital recipe salon and community cooking hub.' },
+      { name: 'Collaborative Bake-offs', desc: 'Weekend artisan bread, pastry, and dessert creation forums.' }
+    ],
+    nextSession: 'Table Session 01: The Harvest & Hearth',
+    ctaText: 'Join the Table Waitlist →',
+    interestVal: 'Table Session Waitlist'
+  }
+};
+
+function openSpaceDrawer(key) {
+  const data = spaceDetails[key];
+  if (!data) return;
+
+  document.getElementById('sdTag').innerHTML = data.tag;
+  document.getElementById('sdTitle').innerHTML = data.title;
+  document.getElementById('sdSub').innerHTML = data.subHeader;
+  document.getElementById('sdDesc').innerHTML = data.desc;
+
+  const offGrid = document.getElementById('sdOfferings');
+  if (offGrid) {
+    offGrid.innerHTML = data.offerings.map(o => `
+      <div class="offering-card">
+        <div class="offering-name">${o.name}</div>
+        <div class="offering-desc">${o.desc}</div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('sdNextSession').innerHTML = data.nextSession;
+
+  const ctaBtn = document.getElementById('sdCTA');
+  if (ctaBtn) {
+    ctaBtn.innerHTML = data.ctaText;
+    ctaBtn.onclick = function() {
+      closeSpaceDrawer();
+      selectInterest(data.interestVal);
+      location.href = '#connect';
+    };
+  }
+
+  const modalOverlay = document.getElementById('modalOverlay');
+  const spaceDrawer = document.getElementById('spaceDrawer');
+  if (modalOverlay) modalOverlay.classList.add('open');
+  if (spaceDrawer) spaceDrawer.classList.add('open');
+}
+
+function closeSpaceDrawer() {
+  const modalOverlay = document.getElementById('modalOverlay');
+  const spaceDrawer = document.getElementById('spaceDrawer');
+  if (modalOverlay) modalOverlay.classList.remove('open');
+  if (spaceDrawer) spaceDrawer.classList.remove('open');
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeSpaceDrawer();
+  }
+});
+
+function selectInterest(val) {
+  const input = document.getElementById('cf-interest');
+  if (input) {
+    input.value = val;
+    input.focus();
+    document.querySelectorAll('.form-pill').forEach(btn => {
+      if (btn.textContent.trim() === val || val.includes(btn.textContent.trim())) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+}
+
+function toggleRoadmapCard(el) {
+  const isActive = el.classList.contains('active');
+  document.querySelectorAll('.rcard').forEach(c => c.classList.remove('active'));
+  if (!isActive) el.classList.add('active');
+}
 
 // ── SCROLL REVEALS (IntersectionObserver) ─────────────────────────────────
 (function(){
