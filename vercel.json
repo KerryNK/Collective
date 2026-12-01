@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/spaces", "destination": "/spaces/index.html" },
+    { "source": "/spaces/", "destination": "/spaces/index.html" },
+    { "source": "/gatherings", "destination": "/gatherings/index.html" },
+    { "source": "/gatherings/", "destination": "/gatherings/index.html" },
+    { "source": "/roadmap", "destination": "/roadmap/index.html" },
+    { "source": "/roadmap/", "destination": "/roadmap/index.html" }
+  ]
+}

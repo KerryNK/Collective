@@ -1,2 +1,7 @@
-# Netlify redirects for single-page application routing
-/*    /index.html   200
+# Serve each standalone page directly instead of routing it back to the homepage.
+/spaces      /spaces/index.html      200
+/spaces/     /spaces/index.html      200
+/gatherings  /gatherings/index.html  200
+/gatherings/ /gatherings/index.html  200
+/roadmap     /roadmap/index.html     200
+/roadmap/    /roadmap/index.html    200
